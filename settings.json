@@ -1,0 +1,241 @@
+// Zed settings
+{
+  "markdown_preview": {
+    "limit_content_width": true,
+    "max_width": 1200,
+  },
+  "show_wrap_guides": true,
+  "cli_default_open_behavior": "existing_window",
+  "disable_ai": false,
+  "agent": {
+    "threads_sidebar": {
+      "position": "left"
+    },
+    "limit_content_width": true,
+    "max_content_width": 1500,
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "favorite_config_option_values": {
+        "model": [
+          "opus"
+        ]
+      },
+      "default_config_options": {
+        "mode": "auto",
+        "effort": "high",
+        "model": "sonnet",
+        "fast": false
+      },
+      "type": "registry"
+    }
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "project_panel": {
+    "dock": "left",
+    "hide_gitignore": true,
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "soft_wrap": "editor_width",
+  "ui_font_family": "Cascadia Code",
+  "git": {
+    "inline_blame": {
+      "show_commit_summary": true,
+    },
+  },
+  "show_whitespaces": "selection",
+  "relative_line_numbers": "enabled",
+  "inlay_hints": {
+    "show_background": true,
+    "enabled": true,
+  },
+  "terminal": {
+    "dock": "bottom",
+    "flexible": true,
+    "font_size": 18.0,
+    "font_family": "Fira Code",
+  },
+  "buffer_font_weight": 400,
+  "buffer_font_family": "Cascadia Code",
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Material Icon Theme",
+  },
+  "base_keymap": "VSCode",
+  "ui_font_size": 16,
+  "buffer_font_size": 16.0,
+  "theme": "One Dark Pro",
+  "languages": {
+    // "full" = LSP semantic tokens only, no dependency on tree-sitter's
+    // parse tree — this is what fixes const/fn-in-impl-block highlighting
+    // on nightly syntax that the bundled grammar doesn't understand yet.
+    "Rust": { "semantic_tokens": "combined" },
+    "Python": { "semantic_tokens": "combined" },
+  },
+  "lsp": {
+    "rust-analyzer": {
+      // Install rust-analyzer's pre-release build to track nightly Rust
+      "fetch": {
+        "pre_release": true,
+      },
+      "initialization_options": {
+        // Since Rust is now "full" mode, tree-sitter no longer contributes
+        // any highlighting — make sure rust-analyzer emits tokens for
+        // everything that used to come from tree-sitter (strings, comments,
+        // operators, punctuation).
+        "semanticHighlighting": {
+          "strings": { "enable": true },
+          "punctuation": {
+            "enable": true,
+            "specialization": { "enable": true },
+          },
+          "operator": {
+            "enable": true,
+            "specialization": { "enable": true },
+          },
+          "doc": {
+            "comment": { "inject": { "enable": true } },
+          },
+        },
+        "diagnostics": {
+          "experimental": { "enable": true },
+        },
+      },
+    },
+  },
+  // Everything below is derived from VS Code's "One Dark Pro Darker"
+  // (zhuangtongfa.material-theme 3.20.2). The Darker variant ships the
+  // *vivid* palette: keyword #d55fde, string #89ca78, variable #ef596f,
+  // escape/enumMember #2bbac5 — not the classic #c678dd/#98c379/#e06c75.
+  // The accent colors below are those values with HSL saturation boosted 15%.
+  "experimental.theme_overrides": {
+    // editorCursor.foreground / editor.selectionBackground
+    "players": [
+      { "cursor": "#528bffff", "background": "#528bffff", "selection": "#67769660" },
+    ],
+    // editor.wordHighlightBackground / wordHighlightStrongBackground / editorBracketMatch
+    "editor.document_highlight.read_background": "#d2e0ff2f",
+    "editor.document_highlight.write_background": "#abb2bf26",
+    "editor.document_highlight.bracket_background": "#515a6b",
+    // scrollbarSlider.background / hoverBackground
+    "scrollbar.thumb.background": "#4e566660",
+    "scrollbar.thumb.hover_background": "#5a637580",
+    "editor.wrap_guide": "#abb2bf26",
+    "editor.active_wrap_guide": "#abb2bf26",
+    // Tree-sitter syntax (non-Rust languages; Rust is fully LSP-driven below)
+    "syntax": {
+      "comment": { "color": "#7f848e", "font_style": "italic" },
+      "comment.doc": { "color": "#7f848e", "font_style": "italic" },
+      "keyword": { "color": "#dd55e8", "font_style": null, "font_weight": null },
+      "keyword.operator": { "color": "#abb2bf" },
+      "string": { "color": "#85d072" },
+      "string.escape": { "color": "#1fc4d1" },
+      "string.regex": { "color": "#fa4e67" },
+      "string.special": { "color": "#fa4e67" },
+      "string.special.symbol": { "color": "#fa4e67" },
+      "text.literal": { "color": "#85d072" },
+      "variable": { "color": "#fa4e67" },
+      "variable.special": { "color": "#edc273" }, // variable.language (self/this)
+      "property": { "color": "#fa4e67" },
+      "constructor": { "color": "#edc273" },
+      "enum": { "color": "#1fc4d1" },
+      "variant": { "color": "#1fc4d1" },
+      "tag": { "color": "#fa4e67" },
+      "title": { "color": "#fa4e67" },
+      "emphasis": { "color": "#dd55e8" },
+      "link_uri": { "color": "#dd55e8" },
+      "punctuation.list_marker": { "color": "#edc273" },
+    },
+  },
+  "global_lsp_settings": {
+    // Exact colors rust-analyzer tokens resolve to in VS Code with
+    // One Dark Pro Darker (semanticTokenColors -> RA scope -> TextMate rule).
+    "semantic_token_rules": [
+      // keywords (selfKeyword / selfTypeKeyword inherit `keyword` in VS Code)
+      { "token_type": "keyword", "foreground_color": "#dd55e8" },
+      { "token_type": "selfKeyword", "foreground_color": "#dd55e8" },
+      { "token_type": "selfTypeKeyword", "foreground_color": "#dd55e8" },
+      // types — traits are entity.name.type.trait -> yellow, not purple
+      { "token_type": "namespace", "foreground_color": "#edc273" },
+      { "token_type": "type", "foreground_color": "#edc273" },
+      { "token_type": "struct", "foreground_color": "#edc273" },
+      { "token_type": "enum", "foreground_color": "#edc273" },
+      { "token_type": "union", "foreground_color": "#edc273" },
+      { "token_type": "interface", "foreground_color": "#edc273" },
+      { "token_type": "trait", "foreground_color": "#edc273" },
+      { "token_type": "typeAlias", "foreground_color": "#edc273" },
+      { "token_type": "typeParameter", "foreground_color": "#edc273" },
+      { "token_type": "builtinType", "foreground_color": "#edc273" },
+      { "token_type": "derive", "foreground_color": "#edc273" },
+      // variables
+      { "token_type": "variable", "foreground_color": "#fa4e67" },
+      { "token_type": "variable", "token_modifiers": ["constant"], "foreground_color": "#d99a5e" },
+      { "token_type": "variable", "token_modifiers": ["defaultLibrary"], "foreground_color": "#edc273" },
+      { "token_type": "const", "foreground_color": "#d99a5e" },
+      { "token_type": "static", "foreground_color": "#fa4e67" },
+      { "token_type": "parameter", "foreground_color": "#fa4e67" },
+      { "token_type": "property", "foreground_color": "#fa4e67" },
+      { "token_type": "label", "foreground_color": "#fa4e67" },
+      { "token_type": "enumMember", "foreground_color": "#1fc4d1" },
+      { "token_type": "constParameter", "foreground_color": "#d99a5e" },
+      // callables
+      { "token_type": "function", "foreground_color": "#56b0fa" },
+      { "token_type": "method", "foreground_color": "#56b0fa" },
+      { "token_type": "macroBang", "foreground_color": "#56b0fa" },
+      { "token_type": "macro", "foreground_color": "#d99a5e" },
+      { "token_type": "procMacro", "foreground_color": "#d99a5e" },
+      // literals
+      { "token_type": "comment", "foreground_color": "#7f848e", "font_style": "italic" },
+      { "token_type": "string", "foreground_color": "#85d072" },
+      { "token_type": "character", "foreground_color": "#85d072" },
+      { "token_type": "number", "foreground_color": "#d99a5e" },
+      { "token_type": "boolean", "foreground_color": "#d99a5e" },
+      { "token_type": "escapeSequence", "foreground_color": "#1fc4d1" },
+      { "token_type": "formatSpecifier", "foreground_color": "#dd55e8" },
+      // operators & punctuation — all plain foreground in VS Code
+      { "token_type": "operator", "foreground_color": "#abb2bf" },
+      { "token_type": "arithmetic", "foreground_color": "#abb2bf" },
+      { "token_type": "bitwise", "foreground_color": "#abb2bf" },
+      { "token_type": "comparison", "foreground_color": "#abb2bf" },
+      { "token_type": "logical", "foreground_color": "#abb2bf" },
+      { "token_type": "punctuation", "foreground_color": "#abb2bf" },
+      { "token_type": "angle", "foreground_color": "#abb2bf" },
+      { "token_type": "brace", "foreground_color": "#abb2bf" },
+      { "token_type": "bracket", "foreground_color": "#abb2bf" },
+      { "token_type": "parenthesis", "foreground_color": "#abb2bf" },
+      { "token_type": "colon", "foreground_color": "#abb2bf" },
+      { "token_type": "comma", "foreground_color": "#abb2bf" },
+      { "token_type": "dot", "foreground_color": "#abb2bf" },
+      { "token_type": "semicolon", "foreground_color": "#abb2bf" },
+      { "token_type": "lifetime", "foreground_color": "#abb2bf" },
+      // attributes: One Dark Pro has no rule for meta.attribute.rust, so
+      // `#[`, `derive`, `cfg`, `test`, ... render as plain foreground
+      { "token_type": "attribute", "foreground_color": "#abb2bf" },
+      { "token_type": "attributeBracket", "foreground_color": "#abb2bf" },
+      { "token_type": "builtinAttribute", "foreground_color": "#abb2bf" },
+      { "token_type": "deriveHelper", "foreground_color": "#abb2bf" },
+      { "token_type": "toolModule", "foreground_color": "#abb2bf" },
+      { "token_type": "unresolvedReference", "foreground_color": "#abb2bf" },
+    ],
+  },
+}
